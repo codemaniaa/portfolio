@@ -718,9 +718,7 @@ export default function Portfolio() {
       </section>
 
       {/*  SERVICES  */}
-      <section id="services" className="py-32 bg-[#050805]">
-       <ContactSection />
-      </section>
+      
 
       {/*  EDUCATION  */}
       <section id="education" className="py-32">
