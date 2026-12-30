@@ -1,11 +1,6 @@
-import { useState, useEffect, useRef, useCallback } from "react";
-import { motion, AnimatePresence, useScroll, useTransform, useInView } from "framer-motion";
-import * as THREE from "three";
-import { SiReact, SiNextdotjs, SiTypescript, SiNodedotjs, SiPython, SiTailwindcss, SiPostgresql, SiMongodb, SiDocker,
-SiGraphql, SiRedux, SiGit, SiFigma, SiWebgl, SiRust, SiCriticalrole, SiDjango,  
-SiJavascript} from "react-icons/si";
-import {  FiGithub, FiExternalLink, FiMail, FiTwitter, FiLinkedin,  FiArrowRight, FiX, FiCode, FiLayers, FiZap, FiCpu, FiGlobe, FiShield, } from "react-icons/fi";
-import Agricare from "./assets/Agricare.png";
+import { useState } from "react";
+import { motion as Motion } from "framer-motion";
+import { FiGithub, FiMail, FiLinkedin, FiTwitter } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
 
 export default function ContactSection() {
@@ -112,7 +107,7 @@ export default function ContactSection() {
           </div>
 
           {/* Button */}
-          <motion.button
+          <Motion.button
             onClick={handleSubmit}
             disabled={loading}
             className="w-full py-4 bg-[#0d9488] hover:bg-[#0f766e] rounded-2xl font-bold text-sm text-black transition-colors flex items-center justify-center gap-2"
@@ -120,7 +115,7 @@ export default function ContactSection() {
           >
             <FiMail />
             {loading ? "Sending..." : "Send Message"}
-          </motion.button>
+          </Motion.button>
 
         </div>
 
@@ -130,12 +125,12 @@ export default function ContactSection() {
             { icon: FiGithub, href: "https://github.com/codemaniaa/" },
             { icon: FiLinkedin, href: "https://www.linkedin.com/in/ali-hassan-84920022b/" }, 
             { icon: FiMail, href: "hassanaliabbasi478@gmail.com" },
-          ].map(({ icon: Icon, href }, i) => (
-            <motion.a key={i} href={href}
+          ].map((social, i) => (
+            <Motion.a key={i} href={social.href}
               className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#8a9988] hover:text-[#0d9488] hover:border-[#0d9488]/40 transition-colors"
               whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-              <Icon className="text-lg" />
-            </motion.a>
+              <social.icon className="text-lg" />
+            </Motion.a>
           ))}
         </div>
 

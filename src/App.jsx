@@ -1,93 +1,83 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { motion, AnimatePresence, useScroll, useTransform, useInView } from "framer-motion";
+import { motion as Motion, AnimatePresence, useScroll, useTransform, useInView } from "framer-motion";
 import * as THREE from "three";
-import { SiReact, SiNextdotjs, SiTypescript, SiNodedotjs, SiPython, SiTailwindcss, SiPostgresql, SiMongodb, SiDocker, SiGraphql, SiRedux, SiGit, SiFigma, SiWebgl, SiRust, SiCriticalrole, SiDjango,  SiThreedotjs, SiJavascript} from "react-icons/si";
-import {  FiGithub, FiExternalLink, FiMail, FiTwitter, FiLinkedin,  FiArrowRight, FiX, FiCode, FiLayers, FiZap, FiCpu, FiGlobe, FiPhone, FiShield, } from "react-icons/fi";
-import Agricare from "./assets/Agricare.png";  
+import { SiReact, SiPython, SiTailwindcss, SiPostgresql, SiDocker, SiRedux, SiGit, SiFigma, SiWebgl, SiCriticalrole, SiDjango, SiThreedotjs, SiJavascript } from "react-icons/si";
+import { FiGithub, FiExternalLink, FiMail, FiLinkedin, FiArrowRight, FiX, FiPhone } from "react-icons/fi";
+import Agricare from "./assets/Agricare.png";
 import profile from "./assets/profile.jpeg";
 import portfolio from  "./assets/portfolio.png";
 import facemark from "./assets/facemark.png";
 
-import ContactSection from "./Contact";
+
 //  DATA
- 
+
 const projects = [
   {
     id: 1,
     title: "AgriCare",
-    tagline: "Growing Better Future for Farmers",
-    description: "AgriCare is a modern agriculture marketplace that connects farmers and buyers on a single platform. Users can list, explore, and purchase agricultural products with ease, along with location-based listings and real-time communication features. The platform aims to simplify trading, improve accessibility, and create better opportunities within the agriculture ecosystem.",
+    tagline: "A marketplace for farmers and buyers",
+    description: "Farmers can sell produce directly or at auction. Buyers can compare listings, place orders and follow delivery updates.",
     image: Agricare,
     tech: [SiPython, SiReact, SiPostgresql, SiDjango, SiTailwindcss],
     techNames: ["Python", "React", "PostgreSQL", "Django", "Tailwind CSS"],
     color: "#0d9488",
-    problem: "It solves the problem of fragmented agricultural trade where farmers struggle to reach buyers and get fair prices. The platform provides a centralized marketplace for easy buying and selling. It also improves transparency and accessibility in the agriculture supply chain",
-    approach: "The approach is to create a user-friendly marketplace with direct buying, selling, and auction features. It also includes a chatbot for assistance and smooth communication. The platform ensures easy navigation and efficient, location-based trading.",
-    features: [ "Product Listing & Browsing", "Auction System", "Real-time Chat", "AI Chatbot Assistance", "Location-based Search & Filtering", "User Authentication & Profiles", "Secure Payment Integration", "Ratings & Reviews", "Order Management & History"],
-    users: "Farmers looking to sell their products and buyers, factory owner wholesalers seeking fresh agricultural goods",
+    problem: "A buyer needs to know what is available, how to place a bid and what happens after an order is confirmed.",
+    approach: "I worked on product design and trade workflows with Ahmer Bilal Mustafa. We connected the listing, auction and order screens so buyers and sellers can follow a transaction from start to finish.",
+    features: [ "Product Listing & Browsing", "Auction System", "Real-time Chat", "AI Chatbot Assistance", "Location-based Search & Filtering", "User Authentication & Profiles", "Ratings & Reviews", "Order Management & History"],
+    users: "Farmers, wholesalers, dealers and factory buyers",
     github: "https://github.com/codemaniaa/AgriCare",
-    demo: "#",
   },
   {
     id: 2,
     title: "FaceMark",
-    tagline: "Ai powered Attendance System",
-    description: "FaceMark is an AI-powered attendance system that uses facial recognition technology to automate attendance tracking in educational institutions and workplaces. It provides a seamless and efficient way to record attendance, eliminating the need for manual processes. The system ensures accuracy, saves time, and enhances security by verifying identities through facial recognition.",
+    tagline: "Attendance dashboard",
+    description: "A React client for student registration, camera capture and attendance reports. Recognition runs on a separate API.",
     image: facemark,
-    tech: [SiReact, SiDjango, SiPython, SiPython, SiPython,SiTailwindcss],
-    techNames: ["React","Django","Python", "Deepface", "OpenCv", "Tailwind CSS"],
+    tech: [SiReact, SiJavascript, SiTailwindcss],
+    techNames: ["React", "JavaScript", "Tailwind CSS"],
     color: "#f59e0b",
-    problem: "Traditional attendance systems are time-consuming, prone to errors, and can be easily manipulated. FaceMark addresses these issues by providing an automated solution that ensures accurate attendance tracking while enhancing security and efficiency.",
-    approach: "The approach is to leverage facial recognition technology to automate attendance tracking. Users can easily mark their attendance by simply looking at a camera, eliminating the need for manual processes. The system ensures accuracy and security by verifying identities through facial recognition algorithms.",
-    features: ["Facial Recognition Attendance", "Real-time Attendance Tracking", "AI Chatbot Assistance", "Location-based Search & Filtering", "User Authentication & Profiles"],
-    users: "Educational institutions and workplaces",
-    github: "https://github.com/codemaniaa/ai-timetable-project",
-    demo: "#",
+    problem: "Instructors need a way to review attendance and correct records without switching between spreadsheets.",
+    approach: "I separated the camera and reporting screens from the API client so the interface can evolve independently of the recognition service.",
+    features: ["Face registration interface", "Attendance records", "Reports", "User management"],
+    users: "Instructors and administrators",
+    github: "https://github.com/codemaniaa/FaceMark",
   },
   {
     id: 3,
-    title: "My Portfolio",
-    tagline: "Showcasing My Journey and Skills",
-    description: "My Portfolio is a personal website that serves as a comprehensive showcase of my journey, skills, and projects as a full-stack engineer. It provides an interactive and visually appealing platform to highlight my expertise in performance optimization, design systems, and problem-solving. The portfolio includes detailed case studies of my projects, a curated list of skills, and an engaging narrative that reflects my passion for building impactful products.",
+    title: "Developer portfolio",
+    tagline: "Interactive project showcase",
+    description: "A React portfolio with a custom Three.js scene and project case studies.",
     image: portfolio,
     tech: [SiReact, SiWebgl, SiTailwindcss, SiThreedotjs],
-    techNames: ["React", "WebGL", "TailwindCSS", "Three.js"],
-    color: "#6366f1", 
-    approach: "Beautifullly designed portfolio website built with React and Three.js, featuring a custom 3D hero section, smooth scroll-based animations, and interactive project showcases. The design emphasizes readability and visual storytelling, with a dark theme and vibrant accent colors to create a modern and engaging user experience.",
-    features: ["Interactive 3D Hero Section", "Smooth Scroll Animations", "Detailed Project Case Studies", "Curated Skills Showcase", "Responsive Design", "Contact Form with EmailJS Integration"],
-    users: "Potential employers, collaborators, and anyone interested in learning about my work and skills",
+    techNames: ["React", "WebGL", "Tailwind CSS", "Three.js"],
+    color: "#6366f1",
+    problem: "A project screenshot alone gives little insight into implementation decisions.",
+    approach: "Each case study connects the problem and implementation to the source code.",
+    features: ["3D hero", "Project case studies", "Responsive navigation"],
+    users: "Engineering teams and collaborators",
     github: "https://github.com/codemaniaa/portfolio",
-    demo: "#",
+    demo: "https://portfolio-alee-hassan.vercel.app/",
   },
-  
+
 ];
 
 const skills = [
   { icon: SiReact, name: "React", group: "Frontend" },
-  { icon: SiJavascript, name: "JavaScript", group: "Frontend" }, 
+  { icon: SiJavascript, name: "JavaScript", group: "Frontend" },
   { icon: SiTailwindcss, name: "Tailwind CSS", group: "Frontend" },
-  { icon: SiWebgl, name: "Three.js", group: "Frontend" }, 
-  { icon: SiPython, name: "Python", group: "Backend" }, 
+  { icon: SiWebgl, name: "Three.js", group: "Frontend" },
+  { icon: SiPython, name: "Python", group: "Backend" },
   { icon: SiDjango, name: "Django", group: "Backend" },
-  { icon: SiPostgresql, name: "PostgreSQL", group: "Data" }, 
-  { icon: SiDocker, name: "Docker", group: "Infra" }, 
+  { icon: SiPostgresql, name: "PostgreSQL", group: "Data" },
+  { icon: SiDocker, name: "Docker", group: "Infra" },
   { icon: SiGit, name: "Git", group: "Tools" },
   { icon: SiFigma, name: "Figma", group: "Tools" },
   { icon: SiRedux, name: "Redux", group: "Tools" },
-  { icon: SiCriticalrole, name: "Problem Solving", group: "Hobbies" }, 
-];
-
-const services = [
-  { icon: FiCode, title: "Full-Stack Development", desc: "End-to-end product development from architecture to deployment. APIs, databases, and polished UIs." },
-  { icon: FiLayers, title: "Design Systems", desc: "Scalable, token-based component libraries that bridge design and engineering teams." },
-  { icon: FiZap, title: "Performance Engineering", desc: "Profiling, WASM, edge runtimes, and intelligent caching to shave critical milliseconds." },
-  { icon: FiCpu, title: "Problem Solving and SaaS", desc: "Embedding models into products — inference APIs, RAG pipelines, vector search." },
-  { icon: FiGlobe, title: "Platform Architecture", desc: "Designing distributed systems that scale: event-driven, microservices, observability-first." },
-  { icon: FiShield, title: "Technical Consulting", desc: "Advisory for startups making critical architectural decisions under time pressure." },
+  { icon: SiCriticalrole, name: "Problem Solving", group: "Hobbies" },
 ];
 
 const education = [
-  { year: "2023 – 2027", degree: "B.S. Computer Science", school: "Comsats University Islamabad", note: "Focus: Website Development, Communication Skills and Problem Solving" },
+  { year: "2023 – 2027", degree: "B.S. Computer Science", school: "COMSATS University Islamabad", note: "Focus: Website Development, Communication Skills and Problem Solving" },
   { year: "2019–2021", degree: "FSc Pre Engineering", school: "Punjab College Okara", note: "Learned fundamental concepts in mathematics and Business Studies" },
   { year: "2022", degree: "Website Development Diploma", school: "Cotham College Okara", note: "Professional Certification in Website Development" },
   { year: "2022", degree: "Digital Marketing Diploma", school: "DigiSkils", note: "Professional Certification in Marketing" },
@@ -99,13 +89,18 @@ function HeroCanvas() {
   const mountRef = useRef(null);
 
   useEffect(() => {
-    const W = mountRef.current.clientWidth;
-    const H = mountRef.current.clientHeight;
+    const mount = mountRef.current;
+    const W = mount.clientWidth;
+    const H = mount.clientHeight;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("webgl2", { antialias: true, alpha: true });
+    if (!context) return;
+    const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true });
     renderer.setSize(W, H);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    mountRef.current.appendChild(renderer.domElement);
+    mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(60, W / H, 0.1, 200);
@@ -173,8 +168,8 @@ function HeroCanvas() {
     animate();
 
     const onResize = () => {
-      const w = mountRef.current?.clientWidth;
-      const h = mountRef.current?.clientHeight;
+      const w = mount?.clientWidth;
+      const h = mount?.clientHeight;
       if (!w || !h) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -187,8 +182,8 @@ function HeroCanvas() {
       window.removeEventListener("mousemove", onMouse);
       window.removeEventListener("resize", onResize);
       renderer.dispose();
-      if (mountRef.current?.contains(renderer.domElement)) {
-        mountRef.current.removeChild(renderer.domElement);
+      if (mount?.contains(renderer.domElement)) {
+        mount.removeChild(renderer.domElement);
       }
     };
   }, []);
@@ -196,16 +191,21 @@ function HeroCanvas() {
   return <div ref={mountRef} className="absolute inset-0 w-full h-full" />;
 }
 
-//  SECTION CANVAS (subtle transition divider) 
+//  SECTION CANVAS (subtle transition divider)
 
 function WaveCanvas({ color = "#0d9488" }) {
   const mountRef = useRef(null);
   useEffect(() => {
-    const W = mountRef.current.clientWidth;
-    const H = mountRef.current.clientHeight;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const mount = mountRef.current;
+    const W = mount.clientWidth;
+    const H = mount.clientHeight;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("webgl2", { antialias: true, alpha: true });
+    if (!context) return;
+    const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true });
     renderer.setSize(W, H);
-    mountRef.current.appendChild(renderer.domElement);
+    mount.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
@@ -231,30 +231,54 @@ function WaveCanvas({ color = "#0d9488" }) {
       renderer.render(scene, camera);
     };
     animate();
-    return () => { cancelAnimationFrame(frame); renderer.dispose(); if (mountRef.current?.contains(renderer.domElement)) mountRef.current.removeChild(renderer.domElement); };
-  }, []);
+    return () => { cancelAnimationFrame(frame); geo.dispose(); mat.dispose(); renderer.dispose(); if (mount?.contains(renderer.domElement)) mount.removeChild(renderer.domElement); };
+  }, [color]);
   return <div ref={mountRef} className="w-full h-24 pointer-events-none" />;
 }
 
 //  PROJECT MODAL
 
 function ProjectModal({ project, onClose }) {
-  const Icon = project.icon;
+  const dialogRef = useRef(null);
   useEffect(() => {
+    const previous = document.activeElement;
+    const priorOverflow = document.body.style.overflow;
+    const dialog = dialogRef.current;
+    function onKey(event) {
+      if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+      const controls = dialog.querySelectorAll("button, a[href]");
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
-  }, []);
+    dialog.querySelector("button").focus({ preventScroll: true });
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = priorOverflow;
+      previous?.focus({ preventScroll: true });
+    };
+  }, [onClose]);
 
   return (
-    <motion.div
-      className="fixed inset-0 z-50 flex items-end md:items-center justify-center"
+    <Motion.div
+      className="fixed inset-0 z-[60] flex items-end md:items-center justify-center"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <motion.div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={onClose} />
-      <motion.div
+      <Motion.div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={onClose} />
+      <Motion.div
+        ref={dialogRef} role="dialog" aria-modal="true" aria-label={project.title}
         className="relative z-10 w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-3xl md:rounded-3xl bg-[#0f1410] border border-white/10"
         initial={{ y: 80, opacity: 0, scale: 0.97 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
@@ -272,7 +296,7 @@ function ProjectModal({ project, onClose }) {
             </div>
             <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight">{project.title}</h2>
           </div>
-          <button onClick={onClose} className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center hover:bg-white/20 transition-colors">
+          <button aria-label="Close case study" onClick={onClose} className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center hover:bg-white/20 transition-colors">
             <FiX className="text-white text-xl" />
           </button>
         </div>
@@ -318,17 +342,17 @@ function ProjectModal({ project, onClose }) {
           </div>
 
           <div className="flex gap-3 pt-2">
-            <a href={project.demo} className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl font-semibold text-sm transition-all"
+            {project.demo && <a href={project.demo} className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl font-semibold text-sm transition-all"
               style={{ background: project.color, color: "#000" }}>
               <FiExternalLink /> Live Demo
-            </a>
+            </a>}
             <a href={project.github} className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl font-semibold text-sm bg-white/8 border border-white/12 text-white hover:bg-white/12 transition-all">
               <FiGithub /> View Source
             </a>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </Motion.div>
+    </Motion.div>
   );
 }
 
@@ -338,12 +362,12 @@ function FadeIn({ children, delay = 0, className = "" }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   return (
-    <motion.div ref={ref} className={className}
+    <Motion.div ref={ref} className={className}
       initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}>
       {children}
-    </motion.div>
+    </Motion.div>
   );
 }
 
@@ -351,6 +375,7 @@ function FadeIn({ children, delay = 0, className = "" }) {
 export default function Portfolio() {
   const [scrolled, setScrolled] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
+  const closeProject = useCallback(() => setActiveProject(null), []);
   const [menuOpen, setMenuOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
@@ -366,7 +391,7 @@ export default function Portfolio() {
     setMenuOpen(false);
   };
 
-  const navLinks = ["About", "Skills", "Projects", "Services", "Education", "Contact"];
+  const navLinks = ["About", "Skills", "Projects", "Education", "Contact"];
 
   return (
     <div className="bg-[#080c09] text-white min-h-screen font-['Sora',sans-serif] overflow-x-hidden">
@@ -380,10 +405,10 @@ export default function Portfolio() {
       `}</style>
 
       {/* Progress bar */}
-      <motion.div className="fixed top-0 left-0 h-[2px] bg-[#0d9488] z-[100]" style={{ width: progressWidth }} />
+      <Motion.div className="fixed top-0 left-0 h-[2px] bg-[#0d9488] z-[100]" style={{ width: progressWidth }} />
 
             {/* NAVBAR */}
-      <motion.nav
+      <Motion.nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "py-3" : "py-6"}`}
         initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -429,17 +454,17 @@ export default function Portfolio() {
             aria-expanded={menuOpen}
           >
             <span className="relative w-6 h-5 block">
-              <motion.span
+              <Motion.span
                 className="absolute left-0 top-0 w-6 h-0.5 bg-white rounded-full"
                 animate={menuOpen ? { rotate: 45, y: 9 } : { rotate: 0, y: 0 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               />
-              <motion.span
+              <Motion.span
                 className="absolute left-0 top-1/2 -translate-y-1/2 h-0.5 bg-[#0d9488] rounded-full"
                 animate={menuOpen ? { opacity: 0, width: 0 } : { opacity: 1, width: 16 }}
                 transition={{ duration: 0.2 }}
               />
-              <motion.span
+              <Motion.span
                 className="absolute left-0 bottom-0 w-6 h-0.5 bg-white rounded-full"
                 animate={menuOpen ? { rotate: -45, y: -9 } : { rotate: 0, y: 0 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
@@ -451,7 +476,7 @@ export default function Portfolio() {
         {/* Mobile dropdown */}
         <AnimatePresence>
           {menuOpen && (
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: -16, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -16, scale: 0.97 }}
@@ -459,7 +484,7 @@ export default function Portfolio() {
               className="md:hidden absolute top-full left-4 right-4 mt-3 bg-[#0f1410]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-6 flex flex-col gap-1 shadow-2xl shadow-black/40 origin-top"
             >
               {navLinks.map((l, i) => (
-                <motion.button
+                <Motion.button
                   key={l}
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -471,9 +496,9 @@ export default function Portfolio() {
                   className="text-left text-sm text-[#c8b89a] hover:text-white hover:bg-white/5 font-medium px-3 py-3 rounded-lg transition-colors"
                 >
                   {l}
-                </motion.button>
+                </Motion.button>
               ))}
-              <motion.button
+              <Motion.button
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 + navLinks.length * 0.05, duration: 0.3 }}
@@ -484,15 +509,15 @@ export default function Portfolio() {
                 className="mt-3 px-5 py-3 bg-[#0d9488] hover:bg-[#0f766e] rounded-xl text-sm font-semibold text-black transition-colors"
               >
                 Hire Me
-              </motion.button>
-            </motion.div>
+              </Motion.button>
+            </Motion.div>
           )}
         </AnimatePresence>
-      </motion.nav>
+      </Motion.nav>
 
 
-     
- 
+
+
 
 {/*  HERO  */}
       <section id="hero" className="relative min-h-screen flex items-center overflow-hidden">
@@ -502,30 +527,30 @@ export default function Portfolio() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-12 gap-12 items-center py-24">
           {/* LEFT — copy */}
-          <motion.div
+          <Motion.div
             className="lg:col-span-7"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }}
           >
 
-            <motion.h1
+            <Motion.h1
               className="font-black text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tighter mb-6"
               initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="text-white"><span className="text-[#0d9488]">ALI </span>Hassan</span>
-              <span className="block text-[#0d9488]">builds things</span>
-              <span className="block italic font-['Playfair_Display'] text-[#c8b89a] font-bold">that matter.</span>
-            </motion.h1>
+              <span className="block text-[#0d9488]">Full-stack</span>
+              <span className="block italic font-['Playfair_Display'] text-[#c8b89a] font-bold">developer</span>
+            </Motion.h1>
 
-            <motion.p
+            <Motion.p
               className="max-w-lg text-[#8a9988] text-lg leading-relaxed mb-10"
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.8 }}
             >
-              Full-Stack Developer obsessed with performance, design systems, and the 1% of polish that separates good from great.
-            </motion.p>
+              I build web applications with React and Django, from marketplace auctions to attendance dashboards.
+            </Motion.p>
 
-            <motion.div
+            <Motion.div
               className="flex flex-col sm:flex-row gap-4"
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.0, duration: 0.8 }}
@@ -539,11 +564,11 @@ export default function Portfolio() {
                 className="px-8 py-4 border border-white/15 hover:border-white/30 rounded-2xl font-semibold text-sm text-white transition-all duration-200">
                 Let's Talk
               </button>
-            </motion.div>
-          </motion.div>
+            </Motion.div>
+          </Motion.div>
 
           {/* RIGHT — portrait */}
-          <motion.div
+          <Motion.div
             className="lg:col-span-5 relative flex justify-center lg:justify-end"
             initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.7, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
@@ -555,7 +580,7 @@ export default function Portfolio() {
               <div className="absolute -top-4 -right-4 w-24 h-24 border-t-2 border-r-2 border-[#0d9488]" />
               <div className="absolute -bottom-4 -left-4 w-24 h-24 border-b-2 border-l-2 border-[#c8b89a]" />
 
-              <motion.div
+              <Motion.div
                 className="relative w-full h-full overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_30px_80px_-20px_rgba(13,148,136,0.45)]"
                 animate={{ y: [0, -12, 0] }}
                 transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
@@ -567,30 +592,30 @@ export default function Portfolio() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080c09] via-transparent to-transparent" />
                 <div className="absolute inset-0 mix-blend-overlay bg-gradient-to-br from-[#0d9488]/20 via-transparent to-[#c8b89a]/10" />
-              </motion.div>
+              </Motion.div>
 
               {/* floating badge */}
-              <motion.div
+              <Motion.div
                 className="absolute -left-6 bottom-12 bg-[#080c09]/90 backdrop-blur border border-[#0d9488]/30 rounded-2xl px-4 py-3 shadow-xl"
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.4, duration: 0.8 }}
               >
-                <div className="text-[10px] uppercase tracking-widest text-[#4a5e50]">Developer</div>
+                <div className="text-[10px] uppercase tracking-widest text-[#93a297]">Developer</div>
                 <div className="text-sm font-bold text-white">Ali Hassan</div>
-              </motion.div>
+              </Motion.div>
             </div>
-          </motion.div>
+          </Motion.div>
 
           {/* scroll indicator */}
-          <motion.div
+          <Motion.div
             className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}
           >
-            <span className="text-[10px] uppercase tracking-widest text-[#4a5e50]">Scroll</span>
-            <motion.div className="w-px h-10 bg-gradient-to-b from-[#0d9488] to-transparent"
+            <span className="text-[10px] uppercase tracking-widest text-[#93a297]">Scroll</span>
+            <Motion.div className="w-px h-10 bg-gradient-to-b from-[#0d9488] to-transparent"
               animate={{ scaleY: [1, 0.3, 1] }}
               transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }} />
-          </motion.div>
+          </Motion.div>
         </div>
       </section>
 
@@ -602,26 +627,27 @@ export default function Portfolio() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <FadeIn>
-              <div className="relative"> 
+              <div className="relative">
                 <div className="text-xs uppercase tracking-widest text-[#0d9488] font-semibold mb-4">About</div>
                 <h2 className="text-4xl md:text-5xl font-black leading-tight tracking-tight mb-6">
-                  Precision meets<br />
-                  <span className="italic font-['Playfair_Display'] text-[#c8b89a]">creativity.</span>
+                  How I<br />
+                  <span className="italic font-['Playfair_Display'] text-[#c8b89a]">work.</span>
                 </h2>
                 <p className="text-[#8a9988] leading-relaxed text-base mb-6">
-                 I am a full-stack web developer who specializes in modern web technologies such as React.js, Django, Python, JavaScript, Tailwind CSS, and Three.js. I not only build web applications, but also create smart and effective digital solutions that truly solve customer problems. My creative thinking and strong problem-solving skills help me create unique and visually appealing websites.
+                 I study computer science at COMSATS University Islamabad, Sahiwal Campus. I like working on problems where a decision in the database changes what someone sees on screen.
                 </p>
                 <p className="text-[#8a9988] leading-relaxed text-base">
-                  Along with this, I am a 7th semester student of Computer Science at COMSATS University Islamabad, Sahiwal Campus. I believe in continuous learning, creating new projects and improving my skills, so that I can gain a strong and reliable position in the field of technology.
+                  In a restaurant dashboard, that means making sure a new order updates stock and shows the same total on the receipt and payment screen. In a timetable generator, it means catching room conflicts before the schedule is published.
                 </p>
               </div>
             </FadeIn>
             <FadeIn delay={0.2}>
               <div className="relative grid grid-cols-2 gap-4">
                 {[
-                  { n: "1+", l: "Years experience" },
-                  { n: "5+", l: "Projects Built" }, 
-                  { n: "3×", l: "Problem Solved" },
+                  { n: "React", l: "Interfaces" },
+                  { n: "Django", l: "APIs" },
+                  { n: "SQL", l: "Data modeling" },
+                  { n: "Python", l: "Algorithms" },
                 ].map(({ n, l }) => (
                   <div key={l} className="p-6 rounded-2xl bg-white/3 border border-white/8 hover:border-[#0d9488]/30 transition-colors">
                     <div className="text-3xl font-black text-[#0d9488] mb-1">{n}</div>
@@ -646,16 +672,16 @@ export default function Portfolio() {
             </div>
           </FadeIn>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-3">
-            {skills.map(({ icon: Icon, name, group }, i) => (
-              <FadeIn key={name} delay={i * 0.04}>
-                <motion.div
+            {skills.map((skill, i) => (
+              <FadeIn key={skill.name} delay={i * 0.04}>
+                <Motion.div
                   className="group flex flex-col items-center gap-3 p-4 rounded-2xl bg-white/3 border border-white/8 cursor-default"
                   whileHover={{ scale: 1.06, borderColor: "#0d9488", backgroundColor: "rgba(13,148,136,0.08)" }}
                   transition={{ type: "spring", stiffness: 400, damping: 20 }}
                 >
-                  <Icon className="text-2xl text-[#8a9988] group-hover:text-[#0d9488] transition-colors" />
-                  <span className="text-[10px] text-center text-[#6a7e68] font-medium leading-tight">{name}</span>
-                </motion.div>
+                  <skill.icon className="text-2xl text-[#8a9988] group-hover:text-[#0d9488] transition-colors" />
+                  <span className="text-[10px] text-center text-[#98ab97] font-medium leading-tight">{skill.name}</span>
+                </Motion.div>
               </FadeIn>
             ))}
           </div>
@@ -673,21 +699,28 @@ export default function Portfolio() {
                   Selected <span className="italic font-['Playfair_Display'] text-[#c8b89a]">work</span>
                 </h2>
               </div>
-              <p className="text-[#6a7e68] text-sm max-w-xs">Click any project to explore the full case study.</p>
+              <p className="text-[#98ab97] text-sm max-w-xs">Select a project to read the case study and view its source.</p>
             </div>
           </FadeIn>
 
           <div className="grid md:grid-cols-2 gap-6">
             {projects.map((p, i) => (
               <FadeIn key={p.id} delay={i * 0.1}>
-                <motion.div
+                <Motion.div
                   className="group relative overflow-hidden rounded-3xl border border-white/8 cursor-pointer bg-[#0a0e0b]"
                   whileHover={{ scale: 1.015 }}
                   transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                  role="button" tabIndex={0} aria-label={"View " + p.title + " case study"}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      setActiveProject(p);
+                    }
+                  }}
                   onClick={() => setActiveProject(p)}
                 >
                   <div className="relative h-52 overflow-hidden">
-                    <img src={p.image} alt={p.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <img loading="lazy" src={p.image} alt={p.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0a0e0b]" />
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       style={{ background: `${p.color}18` }} />
@@ -702,7 +735,7 @@ export default function Portfolio() {
                     <div className="flex items-center justify-between">
                       <div className="flex gap-2">
                         {p.tech.map((TIcon, ti) => (
-                          <TIcon key={ti} className="text-[#4a5e50] text-lg hover:text-[#0d9488] transition-colors" />
+                          <TIcon key={ti} className="text-[#93a297] text-lg hover:text-[#0d9488] transition-colors" />
                         ))}
                       </div>
                       <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0d9488] opacity-0 group-hover:opacity-100 transition-opacity">
@@ -710,15 +743,15 @@ export default function Portfolio() {
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </Motion.div>
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      {/*  SERVICES  */}
-      
+
+
 
       {/*  EDUCATION  */}
       <section id="education" className="py-32">
@@ -734,10 +767,10 @@ export default function Portfolio() {
               <FadeIn key={e.degree} delay={i * 0.1}>
                 <div className="relative">
                   <div className="absolute -left-[41px] w-4 h-4 rounded-full border-2 border-[#0d9488] bg-[#080c09]" />
-                  <div className="text-[10px] uppercase tracking-widest text-[#4a5e50] font-semibold mb-1">{e.year}</div>
+                  <div className="text-[10px] uppercase tracking-widest text-[#93a297] font-semibold mb-1">{e.year}</div>
                   <h3 className="text-xl font-bold mb-0.5">{e.degree}</h3>
                   <div className="text-[#0d9488] font-semibold text-sm mb-1">{e.school}</div>
-                  <div className="text-[#6a7e68] text-sm">{e.note}</div>
+                  <div className="text-[#98ab97] text-sm">{e.note}</div>
                 </div>
               </FadeIn>
             ))}
@@ -758,46 +791,27 @@ export default function Portfolio() {
               <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-4">
                 Let's <span className="italic font-['Playfair_Display'] text-[#c8b89a]">collaborate</span>
               </h2>
-              <p className="text-[#6a7e68] text-sm">Have a project in mind? I'd love to hear about it.</p>
+              <p className="text-[#98ab97] text-sm">Have a project in mind? I'd love to hear about it.</p>
             </div>
           </FadeIn>
           <FadeIn delay={0.1}>
-            <div className="bg-white/3 border border-white/8 rounded-3xl p-8 space-y-4">
-              {[
-                { id: "name", label: "Name", type: "text", placeholder: "Your name" },
-                { id: "email", label: "Email", type: "email", placeholder: "Ali@example.com" },
-              ].map(({ id, label, type, placeholder }) => (
-                <div key={id}>
-                  <label className="block text-xs uppercase tracking-widest text-[#6a7e68] font-semibold mb-2">{label}</label>
-                  <input type={type} placeholder={placeholder}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#4a5e50] focus:outline-none focus:border-[#0d9488]/60 transition-colors" />
-                </div>
-              ))}
-              <div>
-                <label className="block text-xs uppercase tracking-widest text-[#6a7e68] font-semibold mb-2">Message</label>
-                <textarea rows={4} placeholder="Tell me about your project..."
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#4a5e50] focus:outline-none focus:border-[#0d9488]/60 transition-colors resize-none" />
-              </div>
-              <motion.button
-                className="w-full py-4 bg-[#0d9488] hover:bg-[#0f766e] rounded-2xl font-bold text-sm text-black transition-colors flex items-center justify-center gap-2"
-                whileTap={{ scale: 0.98 }}>
-                <FiMail /> Send Message
-              </motion.button>
-            </div>
+            <a href="mailto:hassanaliabbasi478@gmail.com"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-[#0d9488] py-4 font-bold text-black hover:bg-[#14b8a6]">
+              <FiMail /> Email me
+            </a>
           </FadeIn>
           <FadeIn delay={0.2}>
             <div className="flex justify-center gap-5 mt-10">
               {[
                 { icon: FiGithub, href: "https://github.com/codemaniaa/", label: "GitHub" },
-                { icon: FiLinkedin, href: "https://www.linkedin.com/in/ali-hassan-84920022b?", label: "LinkedIn" },
-                { icon: FiTwitter, href: "https://twitter.com/ali_hassan_", label: "Twitter" },
-                { icon: FiMail, href:"https://mail.google.com/mail/?view=cm&fs=1&to=hassanaliabbasi478@gmail.com", label: "Email" }
-              ].map(({ icon: Icon, href, label }) => (
-                <motion.a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+                { icon: FiLinkedin, href: "https://www.linkedin.com/in/ali-hassan-84920022b/", label: "LinkedIn" },
+                { icon: FiMail, href:"mailto:hassanaliabbasi478@gmail.com", label: "Email" }
+              ].map((social) => (
+                <Motion.a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}
                   className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#8a9988] hover:text-[#0d9488] hover:border-[#0d9488]/40 transition-colors"
                   whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-                  <Icon className="text-lg" />
-                </motion.a>
+                  <social.icon className="text-lg" />
+                </Motion.a>
               ))}
             </div>
           </FadeIn>
@@ -813,8 +827,8 @@ export default function Portfolio() {
         </div>
 
         {/* Info */}
-        <p className="text-[#4a5e50] text-xs text-center md:text-left">
-          © 2025 Ali Hassan Full-Stack Developer. All rights reserved.
+        <p className="text-[#93a297] text-xs text-center md:text-left">
+          © {new Date().getFullYear()} Ali Hassan Full-Stack Developer. All rights reserved.
         </p>
 
         {/* Navigation */}
@@ -823,7 +837,7 @@ export default function Portfolio() {
             <button
               key={l}
               onClick={() => scrollTo(l.toLowerCase())}
-              className="text-xs text-[#4a5e50] hover:text-[#0d9488] transition-colors"
+              className="text-xs text-[#93a297] hover:text-[#0d9488] transition-colors"
             >
               {l}
             </button>
@@ -831,14 +845,14 @@ export default function Portfolio() {
         </div>
       </div>
        {/* Contact links */}
-        <div className=" flex flex-wrap justify-center gap-6 text-sm text-[#4a5e50] mt-4 md:mt-0">
+        <div className=" flex flex-wrap justify-center gap-6 text-sm text-[#93a297] mt-4 md:mt-0">
           <a href="mailto:hassanaliabbasi478@gmail.com" className="flex items-center gap-2 hover:text-[#0d9488] transition-colors">
             <FiMail />: hassanaliabbasi478@gmail.com
           </a>
           <a href="tel:+92367731773" className="flex items-center gap-2 hover:text-[#0d9488] transition-colors">
             <FiPhone />: +92367731773
           </a>
-          <a href="https://www.linkedin.com/in/ali-hassan-84920022b?" target="_blank" rel="noopener noreferrer"
+          <a href="https://www.linkedin.com/in/ali-hassan-84920022b/" target="_blank" rel="noopener noreferrer"
             className="flex items-center gap-2 hover:text-[#0d9488] transition-colors">
             <FiLinkedin />: LinkedIn
           </a>
@@ -848,9 +862,8 @@ export default function Portfolio() {
 
       {/*  PROJECT MODAL  */}
       <AnimatePresence>
-        {activeProject && <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />}
+        {activeProject && <ProjectModal project={activeProject} onClose={closeProject} />}
       </AnimatePresence>
     </div>
   );
 }
-
